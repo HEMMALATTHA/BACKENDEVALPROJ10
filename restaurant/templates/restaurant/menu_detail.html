@@ -1,0 +1,17 @@
+{% extends 'restaurant/base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-6">
+    {% if item.image %}
+      <img src="{{ item.image.url }}" class="img-fluid" alt="{{ item.title }}">
+    {% endif %}
+  </div>
+  <div class="col-md-6">
+    <h3>{{ item.title }}</h3>
+    <p class="text-muted">{{ item.category }}</p>
+    <p>{{ item.description }}</p>
+    <h4 class="text-danger">₹ {{ item.price }}</h4>
+    <a href="{% url 'add_to_cart' item.pk %}" class="btn btn-primary">Add to Cart</a>
+  </div>
+</div>
+{% endblock %}

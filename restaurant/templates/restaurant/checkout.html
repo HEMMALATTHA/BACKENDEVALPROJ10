@@ -1,0 +1,27 @@
+{% extends 'restaurant/base.html' %}
+{% block content %}
+<h3>Checkout</h3>
+<div class="row">
+  <div class="col-md-6">
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-success">Pay (Simulate)</button>
+    </form>
+  </div>
+  <div class="col-md-6">
+    <h5>Order Summary</h5>
+    <ul class="list-group">
+      {% for e in items %}
+        <li class="list-group-item d-flex justify-content-between">
+          <div>{{ e.menu_item.title }} x {{ e.quantity }}</div>
+          <div>₹ {{ e.total_price }}</div>
+        </li>
+      {% endfor %}
+      <li class="list-group-item d-flex justify-content-between">
+        <strong>Total</strong><strong>₹ {{ subtotal }}</strong>
+      </li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

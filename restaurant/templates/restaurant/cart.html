@@ -1,0 +1,30 @@
+{% extends 'restaurant/base.html' %}
+{% block content %}
+<h3>Your Cart</h3>
+<form method="post" action="{% url 'update_cart' %}">
+  {% csrf_token %}
+  <table class="table">
+    <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th><th></th></tr></thead>
+    <tbody>
+      {% for e in items %}
+      <tr>
+        <td>{{ e.menu_item.title }}</td>
+        <td><input type="number" name="qty_{{ e.menu_item.id }}" value="{{ e.quantity }}" min="0" class="form-control" style="width:100px;"></td>
+        <td>₹ {{ e.menu_item.price }}</td>
+        <td>₹ {{ e.total_price }}</td>
+        <td><a href="{% url 'remove_from_cart' e.menu_item.id %}" class="btn btn-sm btn-outline-danger">Remove</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="d-flex justify-content-between">
+    <div></div>
+    <div>
+      <strong>Subtotal: ₹ {{ subtotal }}</strong>
+      <button type="submit" class="btn btn-secondary ms-3">Update Cart</button>
+      <a href="{% url 'checkout' %}" class="btn btn-primary ms-2">Checkout</a>
+    </div>
+  </div>
+</form>
+{% endblock %}
